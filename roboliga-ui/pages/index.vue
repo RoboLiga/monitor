@@ -2,7 +2,7 @@
     <v-container class="text-center">
         <v-row justify="center" align="center">
             <v-col>
-                <img class="ma-auto" src="/Robo-liga-FRI-2024-logo.svg" alt="logo"/>
+                <img class="ma-auto rounded-circle" src="/robo_26_logo.svg" alt="logo"/>
             </v-col>
         </v-row>
 
