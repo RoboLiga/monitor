@@ -31,6 +31,8 @@ const objectTypeColors = {
     brick: '#B23A1E'
 }
 
+const goldenBorderTypes = ['cherry', 'steel']
+
 // Some games send objects flat ({id: object}), others grouped by type ({type: {id: object}})
 const flatObjects = computed(() => {
     const result = {}
@@ -151,9 +153,15 @@ function CanvasManager(w, h) {
         context.rotate(cube.dir * Math.PI / 180);
         // Draw the cube
         context.fillRect(-75 * scale, -75 * scale, 150 * scale, 150 * scale);
-        // Draw border around the cube
-        context.strokeStyle = 'black';
-        context.lineWidth = 1;
+        // Draw border around the cube (golden for special cube types)
+        const type = props.objectTypes ? props.objectTypes[key] : null
+        if (goldenBorderTypes.includes(type)) {
+            context.strokeStyle = '#FFD700';
+            context.lineWidth = 3;
+        } else {
+            context.strokeStyle = 'black';
+            context.lineWidth = 1;
+        }
         context.strokeRect(-75 * scale, -75 * scale, 150 * scale, 150 * scale);
         // Restore the canvas context state
         context.restore();
